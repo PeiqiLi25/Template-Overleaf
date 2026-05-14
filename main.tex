@@ -1,0 +1,251 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[UTF8,scheme=plain]{ctex}
+\usepackage[a4paper,margin=2.6cm,headheight=22pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{amsmath,amssymb}
+\usepackage{amsthm}
+\usepackage{siunitx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage[numbers]{natbib}
+\usepackage[colorlinks=true,linkcolor=xjtluBlue,citecolor=xjtluBlue,urlcolor=xjtluBlue]{hyperref}
+
+\definecolor{xjtluBlue}{HTML}{010544}
+\definecolor{xjtluPurple}{HTML}{CE57C1}
+\definecolor{softPaper}{HTML}{FBFBFD}
+\definecolor{softLine}{HTML}{D9DCE8}
+\definecolor{textMuted}{HTML}{667085}
+
+\graphicspath{{logo/}}
+
+\newcommand{\documentTitle}{Main Title of the Document}
+\newcommand{\documentSubtitle}{Reusable Academic Notes and Laboratory Report Template}
+\newcommand{\documentType}{Study Notes / Laboratory Report}
+\newcommand{\moduleName}{Module or Research Topic}
+\newcommand{\authorName}{Your Name}
+\newcommand{\studentIdentity}{PhD Student}
+\newcommand{\authorAffiliation}{Xi'an Jiaotong-Liverpool University / University of Liverpool}
+\newcommand{\supervisorName}{Supervisor Name}
+\newcommand{\reportDate}{\today}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small \moduleName}
+\rhead{\small \documentType}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{xjtluBlue}\leaders\hrule height \headrulewidth\hfill}}
+
+\titleformat{\section}
+  {\large\bfseries\color{xjtluBlue}}
+  {\thesection}{0.8em}{}
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{xjtluBlue}}
+  {\thesubsection}{0.8em}{}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\metadataItem}[2]{%
+  \begin{minipage}[t]{0.47\textwidth}
+    {\color{textMuted}\small #1}\\[-0.1em]
+    {\bfseries #2}
+  \end{minipage}
+}
+
+\newcommand{\makecustomcover}{%
+  \begin{titlepage}
+    \hypersetup{pageanchor=false}
+    \pagecolor{softPaper}
+    \thispagestyle{empty}
+    \noindent\colorbox{xjtluBlue}{\makebox[\dimexpr\textwidth-2\fboxsep\relax][l]{\rule{0pt}{11pt}}}
+
+    \vspace{1.1cm}
+
+    \noindent
+    \begin{minipage}[c]{0.62\textwidth}
+      \includegraphics[width=0.82\linewidth]{logo/XJTLU_logo.png}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[c]{0.30\textwidth}
+      \raggedleft
+      \includegraphics[width=0.95\linewidth]{logo/UoL_logo.png}
+    \end{minipage}
+
+    \vfill
+
+    {\color{xjtluPurple}\bfseries\large \moduleName\par}
+    \vspace{0.45cm}
+    {\color{xjtluBlue}\bfseries\fontsize{32}{38}\selectfont \documentTitle\par}
+    \vspace{0.45cm}
+    \noindent\colorbox{xjtluPurple}{\rule{3.1cm}{3pt}}
+    \vspace{0.55cm}
+
+    {\large \documentSubtitle\par}
+    \vspace{0.25cm}
+    {\color{textMuted}\documentType\par}
+
+    \vfill
+
+    \noindent\color{softLine}\rule{\textwidth}{0.7pt}
+    \vspace{0.35cm}
+
+    \color{black}
+    \noindent
+    \metadataItem{Author}{\authorName}
+    \hfill
+    \metadataItem{Identity}{\studentIdentity}
+
+    \vspace{0.55cm}
+
+    \noindent
+    \metadataItem{Affiliation}{\authorAffiliation}
+    \hfill
+    \metadataItem{Date}{\reportDate}
+
+    \vspace{0.55cm}
+
+    \noindent
+    \metadataItem{Supervisor}{\supervisorName}
+    \hfill
+    \metadataItem{Document Type}{\documentType}
+
+    \clearpage
+    \nopagecolor
+    \hypersetup{pageanchor=true}
+    \pagenumbering{arabic}
+  \end{titlepage}
+}
+
+\begin{document}
+
+\makecustomcover
+
+\tableofcontents
+\newpage
+
+\section{Purpose}
+
+This template is designed for personal academic notes, laboratory reports, and research summaries. It keeps the cover restrained enough for regular study notes while retaining the metadata fields expected in experimental reports.
+
+Use numeric citations with natbib, for example \citep{lamport1994latex}, and cite a method source inline when needed \citet{knuth1984texbook}.
+
+\section{Academic Notes}
+
+\subsection{中文正文示例}
+
+本模板支持中文正文、英文正文以及中英文混排。你可以直接在 Overleaf 中使用 XeLaTeX 编译，并在同一份文档中撰写学习笔记、实验步骤、公式推导和结果分析。
+
+\subsection{Key Ideas}
+
+Use this section for definitions, derivations, reading summaries, or lecture notes. Lists are compact by default:
+
+\begin{itemize}[leftmargin=1.5em]
+  \item Record assumptions before equations or experiments.
+  \item Keep notation consistent across sections.
+  \item Link claims to citations where appropriate.
+\end{itemize}
+
+\subsection{Mathematical Derivation}
+
+An example equation block:
+
+\begin{equation}
+  \nabla \cdot \mathbf{F}
+  =
+  \frac{\partial F_x}{\partial x}
+  +
+  \frac{\partial F_y}{\partial y}
+  +
+  \frac{\partial F_z}{\partial z}.
+\end{equation}
+
+\subsection{Theorems and Proofs}
+
+Use the theorem environments for mathematical notes, formal statements, and proof-based coursework.
+
+\begin{definition}[Convergence]
+  A sequence $(a_n)$ converges to $L$ if for every $\varepsilon > 0$, there exists $N \in \mathbb{N}$ such that $|a_n - L| < \varepsilon$ whenever $n \geq N$.
+\end{definition}
+
+\begin{theorem}
+  If a sequence converges, then its limit is unique.
+\end{theorem}
+
+\begin{proof}
+  Suppose $(a_n)$ converges to both $L$ and $M$. For any $\varepsilon > 0$, choose $N_1$ and $N_2$ such that $|a_n-L| < \varepsilon/2$ for $n \geq N_1$ and $|a_n-M| < \varepsilon/2$ for $n \geq N_2$. For $n \geq \max\{N_1,N_2\}$,
+  \[
+    |L-M| \leq |L-a_n| + |a_n-M| < \varepsilon.
+  \]
+  Since this holds for every $\varepsilon > 0$, we have $L=M$.
+\end{proof}
+
+\section{Laboratory Report}
+
+\subsection{Objective}
+
+State the aim of the experiment and the main research question. Keep this section concise so the reader can identify the purpose quickly.
+
+\subsection{Apparatus and Parameters}
+
+\begin{table}[h]
+  \centering
+  \caption{Example experimental parameters.}
+  \begin{tabular}{lll}
+    \toprule
+    Parameter & Symbol & Value \\
+    \midrule
+    Sample size & $n$ & 30 \\
+    Sampling interval & $\Delta t$ & \SI{0.5}{s} \\
+    Temperature & $T$ & \SI{22}{\celsius} \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Method}
+
+Describe the procedure clearly enough for another researcher to reproduce it. Numbered lists work well for protocols:
+
+\begin{enumerate}[leftmargin=1.6em]
+  \item Calibrate the instrument.
+  \item Record baseline observations.
+  \item Run the experiment and store raw data.
+  \item Analyse uncertainty and compare with theory.
+\end{enumerate}
+
+\subsection{Results and Discussion}
+
+Refer to tables, figures, and equations directly. Discuss whether the observed results support the expected model, and describe limitations or sources of error.
+
+\section{Figure Placeholder}
+
+\begin{figure}[h]
+  \centering
+  \fbox{\parbox[c][4cm][c]{0.72\textwidth}{\centering Replace this box with a figure or plot.}}
+  \caption{Example figure placeholder.}
+\end{figure}
+
+\section{Conclusion}
+
+Summarise the main findings, what was learned, and what should be improved in the next iteration.
+
+\newpage
+\bibliographystyle{harv}
+\bibliography{references}
+
+\end{document}
